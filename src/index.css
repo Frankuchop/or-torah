@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 44 93% 94%;
+    --foreground: 240 29% 14%;
+    --card: 38 60% 90%;
+    --card-foreground: 240 29% 14%;
+    --popover: 38 60% 90%;
+    --popover-foreground: 240 29% 14%;
+    --primary: 44 52% 54%;
+    --primary-foreground: 44 93% 96%;
+    --secondary: 213 57% 11%;
+    --secondary-foreground: 44 93% 94%;
+    --muted: 38 35% 82%;
+    --muted-foreground: 240 10% 40%;
+    --accent: 44 40% 64%;
+    --accent-foreground: 240 29% 14%;
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 35% 78%;
+    --input: 38 35% 82%;
+    --ring: 44 52% 54%;
+    --radius: 0.75rem;
+
+    --gold: 44 52% 54%;
+    --gold-light: 44 65% 72%;
+    --gold-glow: 44 70% 60%;
+    --navy: 213 57% 11%;
+    --navy-light: 213 40% 22%;
+    --parchment: 38 74% 87%;
+    --ink: 240 29% 14%;
+
+    --sidebar-background: 38 60% 90%;
+    --sidebar-foreground: 240 29% 14%;
+    --sidebar-primary: 44 52% 54%;
+    --sidebar-primary-foreground: 44 93% 96%;
+    --sidebar-accent: 38 35% 85%;
+    --sidebar-accent-foreground: 240 29% 14%;
+    --sidebar-border: 38 35% 78%;
+    --sidebar-ring: 44 52% 54%;
+
+    /* Gradientes vibrantes */
+    --gradient-hero: linear-gradient(135deg, #0D1B2A 0%, #1a2d47 50%, #0D1B2A 100%);
+    --gradient-card: linear-gradient(145deg, rgba(245, 230, 200, 0.95) 0%, rgba(253, 246, 227, 1) 100%);
+    --gradient-gold: linear-gradient(135deg, #C9A84C, #F0C040, #C9A84C);
+    --gradient-letter: linear-gradient(145deg, #1a2d47, #0D1B2A);
+
+    /* Sombras dramáticas */
+    --shadow-card: 0 20px 60px rgba(13, 27, 42, 0.3), 0 4px 20px rgba(201, 168, 76, 0.2);
+    --shadow-letter: 0 10px 40px rgba(201, 168, 76, 0.4), 0 0 80px rgba(201, 168, 76, 0.1);
+    --shadow-glow: 0 0 30px rgba(201, 168, 76, 0.5), 0 0 60px rgba(201, 168, 76, 0.2);
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 44 80% 92%;
+    --card: 220 25% 12%;
+    --card-foreground: 44 80% 92%;
+    --popover: 220 25% 12%;
+    --popover-foreground: 44 80% 92%;
+    --primary: 44 52% 54%;
+    --primary-foreground: 220 30% 8%;
+    --secondary: 38 50% 80%;
+    --secondary-foreground: 220 30% 8%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 38 25% 60%;
+    --accent: 44 45% 50%;
+    --accent-foreground: 220 30% 8%;
+    --destructive: 0 50% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 44 52% 54%;
+
+    --gold: 44 52% 54%;
+    --gold-light: 44 55% 62%;
+    --gold-glow: 44 65% 55%;
+    --navy: 220 30% 8%;
+    --navy-light: 220 25% 15%;
+    --parchment: 220 20% 15%;
+    --ink: 44 80% 92%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 44 80% 92%;
+    --sidebar-primary: 44 52% 54%;
+    --sidebar-primary-foreground: 220 30% 8%;
+    --sidebar-accent: 220 20% 16%;
+    --sidebar-accent-foreground: 44 80% 92%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 44 52% 54%;
+
+    /* Gradientes vibrantes para dark mode */
+    --gradient-hero: linear-gradient(135deg, #09121c 0%, #111d2e 50%, #09121c 100%);
+    --gradient-card: linear-gradient(145deg, rgba(25, 35, 45, 0.95) 0%, rgba(35, 45, 60, 1) 100%);
+    --gradient-gold: linear-gradient(135deg, #A88B3E, #D4A32D, #A88B3E);
+    --gradient-letter: linear-gradient(145deg, rgba(20, 30, 45, 0.9), rgba(10, 20, 35, 0.95));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: 'Cormorant Garamond', serif;
+    background:
+      radial-gradient(ellipse at top, #f5e6c8 0%, #e8d4a0 40%, transparent 70%),
+      radial-gradient(ellipse at bottom, #0d1b2a 0%, #1a2d47 50%, transparent 80%),
+      linear-gradient(180deg, #f5e6c8, #d4b87a 50%, #1a2d47);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  .font-hebrew {
+    font-family: 'Frank Ruhl Libre', serif;
+  }
+
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .gematria-badge {
+    @apply inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground font-bold;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    box-shadow: 0 0 10px hsl(var(--gold) / 0.3);
+  }
+
+  .gematria-badge-sm {
+    @apply gematria-badge text-xs;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.35rem;
+  }
+
+  .gematria-badge-lg {
+    @apply gematria-badge text-xl;
+    min-width: 3rem;
+    height: 3rem;
+    padding: 0 0.75rem;
+  }
+
+  .letter-card {
+    @apply rounded-xl bg-card p-4 text-center cursor-pointer transition-all duration-300 relative overflow-hidden;
+    background: var(--gradient-letter);
+    box-shadow:
+      0 0 0 1px rgba(201, 168, 76, 0.3),
+      0 0 40px rgba(201, 168, 76, 0.2),
+      0 20px 60px rgba(13, 27, 42, 0.5);
+  }
+
+  .letter-card:hover,
+  .letter-card.active {
+    transform: scale(1.05);
+    box-shadow:
+      0 0 0 2px rgba(201, 168, 76, 0.8),
+      0 0 60px rgba(201, 168, 76, 0.4),
+      0 30px 80px rgba(13, 27, 42, 0.7);
+    z-index: 10;
+  }
+
+  .letter-card span.font-hebrew {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+  }
+
+  .letter-card.studied {
+    @apply border-primary/50;
+    box-shadow: 0 0 10px hsl(var(--gold) / 0.2);
+  }
+
+  .word-chip {
+    @apply inline-block rounded-full border-2 border-transparent bg-card/60 backdrop-blur-md px-4 py-2 font-hebrew text-xl cursor-pointer transition-all duration-300;
+    color: var(--navy);
+    background-clip: padding-box;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Borde dorado con gradiente simulado usando shadow o border-image, pero simplificado a borde dorado */
+  .word-chip {
+    border-color: rgba(201, 168, 76, 0.6);
+  }
+
+  .word-chip:hover {
+    border-color: rgba(201, 168, 76, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(13, 27, 42, 0.15), 0 0 15px rgba(201, 168, 76, 0.3);
+  }
+
+  .word-chip.studied {
+    background-color: rgba(201, 168, 76, 0.15);
+    box-shadow: 0 0 8px hsl(var(--gold) / 0.2);
+  }
+
+  .word-chip.active {
+    border-color: transparent;
+    background: var(--gradient-letter);
+    color: hsl(var(--gold));
+    box-shadow: var(--shadow-glow);
+  }
+
+  .parchment-card {
+    @apply rounded-2xl border border-border backdrop-blur-md;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .golden-divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent);
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .text-gold-light {
+    color: hsl(var(--gold-light));
+  }
+
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .bg-navy-light {
+    background-color: hsl(var(--navy-light));
+  }
+
+  .bg-parchment {
+    background-color: hsl(var(--parchment));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-gold-lg {
+    box-shadow: var(--shadow-letter);
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+    color: hsl(var(--navy));
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* Animación de gematría flotante */
+  .badge-enter {
+    animation: badge-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes badge-pop {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
